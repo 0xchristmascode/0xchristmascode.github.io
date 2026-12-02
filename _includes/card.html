@@ -4,12 +4,13 @@
 <a class="card" href="{{ w.url | relative_url }}" style="--pc: {{ winfo.color | default: '#39d98a' }}"
    data-platform="{{ w.platform | default: 'Other' | slugify }}"
    data-category="{{ w.category | default: 'Misc' | slugify }}"
-   data-search="{{ w.title | downcase | escape }} {{ w.summary | downcase | escape }} {{ w.tags | join: ' ' | downcase | escape }} {{ w.platform | downcase }} {{ w.category | downcase }}">
+   data-search="{{ w.title | downcase | escape }} {{ w.summary | downcase | escape }} {{ w.tags | join: ' ' | downcase | escape }} {{ w.platform | downcase }} {{ w.category | downcase }} {{ w.series | downcase | escape }}">
   <div class="card-top">
     <span class="badge platform">{{ w.platform | default: 'Other' }}</span>
     {% if w.category %}<span class="badge">{{ w.category }}</span>{% endif %}
     {% if w.difficulty %}<span class="badge diff diff-{{ w.difficulty | slugify }}">{{ w.difficulty }}</span>{% endif %}
   </div>
+  {% if w.series and w.series != "" and include.show_series %}<span class="card-series">📁 {{ w.series }}</span>{% endif %}
   <h3>{{ w.title }}</h3>
   {% if w.summary %}<p>{{ w.summary }}</p>{% endif %}
   <div class="card-foot">
