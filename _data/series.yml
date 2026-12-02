@@ -1,0 +1,8 @@
+# Optional: a one-line description shown under a series folder.
+# The name must match the `series:` value in your writeups EXACTLY.
+#
+# Advent of Cyber 2025:
+#   description: "TryHackMe's 24-day Christmas security event."
+#
+# 237HackFest 2.0:
+#   description: "Red team CTF organised by KAMLEWA Technologies."
