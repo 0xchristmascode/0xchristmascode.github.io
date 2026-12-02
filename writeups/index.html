@@ -40,9 +40,37 @@ permalink: /writeups/
       {% if pinfo.url %}<a class="platform-link" href="{{ pinfo.url }}" target="_blank" rel="noopener">visit ↗</a>{% endif %}
       {% if pinfo.description %}<p class="dim">{{ pinfo.description }}</p>{% endif %}
     </header>
-    <div class="grid">
+    {% assign snames = g.items | map: 'series' | compact | uniq | sort %}
+
+    {% comment %} folders: one per series (e.g. Advent of Cyber 2025, a specific CTF) {% endcomment %}
+    {% for sname in snames %}
+      {% if sname != "" %}
+      {% assign sitems = g.items | where: 'series', sname %}
+      {% assign withorder = sitems | map: 'order' | compact %}
+      {% if withorder.size > 0 %}{% assign sitems = sitems | sort: 'order', 'last' %}{% else %}{% assign sitems = sitems | sort: 'date' %}{% endif %}
+      {% assign sinfo = site.data.series[sname] %}
+      <details class="series" id="{{ pname | slugify }}--{{ sname | slugify }}" open>
+        <summary>
+          <span class="folder">▸</span>
+          <span class="series-name">📁 {{ sname }}</span>
+          <span class="series-count">{{ sitems.size }} writeup{% if sitems.size != 1 %}s{% endif %}</span>
+          {% if sinfo.description %}<span class="series-desc dim">{{ sinfo.description }}</span>{% endif %}
+        </summary>
+        <div class="grid">
+          {% for post in sitems %}
+            {% include card.html post=post %}
+          {% endfor %}
+        </div>
+      </details>
+      {% endif %}
+    {% endfor %}
+
+    {% comment %} standalone writeups (no series) {% endcomment %}
+    <div class="grid standalone">
       {% for post in g.items %}
-        {% include card.html post=post %}
+        {% if post.series == nil or post.series == "" %}
+          {% include card.html post=post %}
+        {% endif %}
       {% endfor %}
     </div>
   </section>
