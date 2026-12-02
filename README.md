@@ -36,6 +36,20 @@ The `platform:` line in a writeup decides which section it goes in. Each platfor
 A new platform (e.g. `platform: Root-Me`) appears the moment you publish a writeup with it.
 To give it a colour, description and link, add it to `_data/platforms.yml`. The name must match exactly. HTB, TryHackMe, CyberDefenders, PicoCTF and "CTF Events" are already there.
 
+### Folders inside a platform (series)
+
+Add `series:` to group writeups into a folder inside their platform section, for example:
+
+```yaml
+platform: TryHackMe
+series: Advent of Cyber 2025
+order: 3            # optional: Day 3. Sorts the folder; leave out to sort by date
+```
+
+Every writeup with the same `platform` + `series` lands in one collapsible 📁 folder. Each writeup in it gets breadcrumbs and a list of the other entries.
+Direct link to a folder: `/writeups/#tryhackme--advent-of-cyber-2025`.
+Optional folder descriptions go in `_data/series.yml`.
+
 ⚠️ Spell platform names exactly the same each time. `HackTheBox` and `Hack The Box` would become two separate sections.
 
 **Images:** put them in `assets/img/<writeup-name>/` and use

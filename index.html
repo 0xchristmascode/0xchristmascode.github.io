@@ -44,7 +44,7 @@ layout: default
   {% if site.posts.size > 0 %}
   <div class="grid">
     {% for post in site.posts limit:6 %}
-      {% include card.html post=post %}
+      {% include card.html post=post show_series=true %}
     {% endfor %}
   </div>
   {% else %}
