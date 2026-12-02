@@ -4,7 +4,15 @@ layout: default
 {% assign wp = page.platform | default: 'Other' %}
 {% assign winfo = site.data.platforms[wp] %}
 <article class="writeup" style="--pc: {{ winfo.color | default: '#39d98a' }}">
+  {% if page.series and page.series != "" %}
+  <nav class="crumbs">
+    <a href="{{ '/writeups/' | relative_url }}#{{ wp | slugify }}">← {{ wp }}</a>
+    <span class="dim">/</span>
+    <a href="{{ '/writeups/' | relative_url }}#{{ wp | slugify }}--{{ page.series | slugify }}">📁 {{ page.series }}</a>
+  </nav>
+  {% else %}
   <a class="back" href="{{ '/writeups/' | relative_url }}#{{ wp | slugify }}">← {{ wp }} writeups</a>
+  {% endif %}
 
   <header class="writeup-head">
     <div class="card-top">
@@ -30,8 +38,24 @@ layout: default
     </aside>
     <div class="prose">
       {{ content }}
+      {% if page.series and page.series != "" %}
+      {% assign sitems = site.posts | where: 'platform', page.platform | where: 'series', page.series %}
+      {% assign withorder = sitems | map: 'order' | compact %}
+      {% if withorder.size > 0 %}{% assign sitems = sitems | sort: 'order', 'last' %}{% else %}{% assign sitems = sitems | sort: 'date' %}{% endif %}
+      {% if sitems.size > 1 %}
+      <aside class="series-nav">
+        <p class="series-nav-title">📁 {{ page.series }} <span class="dim">· {{ sitems.size }} writeups</span></p>
+        <ol>
+          {% for p in sitems %}
+          <li{% if p.url == page.url %} class="current"{% endif %}>{% if p.url == page.url %}<span>{{ p.title }}</span>{% else %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% endif %}</li>
+          {% endfor %}
+        </ol>
+      </aside>
+      {% endif %}
+      {% endif %}
     </div>
   </div>
+
 
   <nav class="pager">
     {% if page.previous %}<a class="prev" href="{{ page.previous.url | relative_url }}"><span class="dim">← older</span>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
