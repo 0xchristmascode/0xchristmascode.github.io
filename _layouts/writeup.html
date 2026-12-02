@@ -1,0 +1,40 @@
+---
+layout: default
+---
+{% assign wp = page.platform | default: 'Other' %}
+{% assign winfo = site.data.platforms[wp] %}
+<article class="writeup" style="--pc: {{ winfo.color | default: '#39d98a' }}">
+  <a class="back" href="{{ '/writeups/' | relative_url }}#{{ wp | slugify }}">← {{ wp }} writeups</a>
+
+  <header class="writeup-head">
+    <div class="card-top">
+      <span class="badge platform">{{ page.platform | default: 'Other' }}</span>
+      {% if page.category %}<span class="badge">{{ page.category }}</span>{% endif %}
+      {% if page.difficulty %}<span class="badge diff diff-{{ page.difficulty | slugify }}">{{ page.difficulty }}</span>{% endif %}
+    </div>
+    <h1>{{ page.title }}</h1>
+    {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
+    <dl class="meta">
+      <div><dt>date</dt><dd>{{ page.date | date: '%d %b %Y' }}</dd></div>
+      {% if page.event %}<div><dt>event</dt><dd>{{ page.event }}</dd></div>{% endif %}
+      {% assign words = content | strip_html | number_of_words %}
+      <div><dt>read</dt><dd>{{ words | divided_by: 200 | floor | plus: 1 }} min</dd></div>
+      {% if page.tags %}<div><dt>tags</dt><dd class="tags">{% for t in page.tags %}<span>#{{ t }}</span>{% endfor %}</dd></div>{% endif %}
+    </dl>
+  </header>
+
+  <div class="writeup-body">
+    <aside class="toc" id="toc" hidden>
+      <p class="toc-title">contents</p>
+      <ol></ol>
+    </aside>
+    <div class="prose">
+      {{ content }}
+    </div>
+  </div>
+
+  <nav class="pager">
+    {% if page.previous %}<a class="prev" href="{{ page.previous.url | relative_url }}"><span class="dim">← older</span>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><span class="dim">newer →</span>{{ page.next.title }}</a>{% endif %}
+  </nav>
+</article>
