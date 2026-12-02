@@ -1,0 +1,51 @@
+---
+layout: default
+title: Writeups
+permalink: /writeups/
+---
+{% assign groups = site.posts | group_by: 'platform' | sort: 'name' %}
+{% assign cats = site.posts | map: 'category' | compact | uniq | sort %}
+
+<section class="list-head">
+  <p class="term-line"><span class="prompt">{{ site.handle }}@sec</span><span class="dim">:~$</span> ls ./writeups</p>
+  <h1>Writeups</h1>
+  <p class="dim">{{ site.posts | size }} writeups across {{ groups | size }} platforms. Pick a platform, filter by category, or search.</p>
+
+  <input class="search" id="search" type="search" placeholder="grep -i  ·  machine, technique, tool…" autocomplete="off">
+
+  <div class="filters">
+    <div class="filter-row" data-filter="platform">
+      <span class="filter-label">platform</span>
+      <button class="chip active" data-value="all">all</button>
+      {% for g in groups %}{% assign pname = g.name | default: 'Other' %}{% assign pinfo = site.data.platforms[pname] %}
+      <button class="chip" data-value="{{ pname | slugify }}" style="--pc: {{ pinfo.color | default: '#39d98a' }}">{{ pname }} <span class="count">{{ g.items.size }}</span></button>
+      {% endfor %}
+    </div>
+    <div class="filter-row" data-filter="category">
+      <span class="filter-label">category</span>
+      <button class="chip active" data-value="all">all</button>
+      {% for c in cats %}<button class="chip" data-value="{{ c | slugify }}">{{ c }}</button>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<div id="writeup-grid">
+{% for g in groups %}
+  {% assign pname = g.name | default: 'Other' %}
+  {% assign pinfo = site.data.platforms[pname] %}
+  <section class="platform-section" id="{{ pname | slugify }}" data-platform="{{ pname | slugify }}" style="--pc: {{ pinfo.color | default: '#39d98a' }}">
+    <header class="platform-head">
+      <h2><span class="dot"></span>{{ pname }}</h2>
+      <span class="platform-count">{{ g.items.size }} writeup{% if g.items.size != 1 %}s{% endif %}</span>
+      {% if pinfo.url %}<a class="platform-link" href="{{ pinfo.url }}" target="_blank" rel="noopener">visit ↗</a>{% endif %}
+      {% if pinfo.description %}<p class="dim">{{ pinfo.description }}</p>{% endif %}
+    </header>
+    <div class="grid">
+      {% for post in g.items %}
+        {% include card.html post=post %}
+      {% endfor %}
+    </div>
+  </section>
+{% endfor %}
+</div>
+<p class="empty" id="no-results" hidden>No writeups match that filter.</p>
