@@ -1,0 +1,27 @@
+# Optional: colour + one-line description for each platform section.
+# The name must match the `platform:` value in your writeups EXACTLY.
+# A platform not listed here still gets its own section, just with the default green.
+
+Hack The Box:
+  color: "#9fef00"
+  description: "Machines, Sherlocks and challenges from Hack The Box."
+  url: "https://www.hackthebox.com"
+
+TryHackMe:
+  color: "#ff4d5a"
+  description: "Rooms and challenges from TryHackMe."
+  url: "https://tryhackme.com"
+
+CyberDefenders:
+  color: "#3fa9f5"
+  description: "Blue-team labs from CyberDefenders."
+  url: "https://cyberdefenders.org"
+
+PicoCTF:
+  color: "#ffb454"
+  description: "PicoCTF challenges."
+  url: "https://picoctf.org"
+
+CTF Events:
+  color: "#d2a6ff"
+  description: "Writeups from live CTF competitions."
