@@ -13,10 +13,10 @@ about: >-
 # Leave empty ("") to hide a link
 social:
   github: "0xchristmascode"
-  linkedin: ""                     # e.g. "in/your-name"
+  linkedin: "in/tangem-thierry-noel-t-9411811b0"
   x: ""                            # e.g. "yourhandle"
-  htb: ""                          # full profile URL, e.g. "https://app.hackthebox.com/profile/12345"
-  tryhackme: ""                    # full profile URL
+  htb: "https://profile.hackthebox.com/profile/019d4029-7621-7049-b854-0cea77329501"
+  tryhackme: "https://tryhackme.com/p/christmas"
   email: ""
 
 # For https://yourusername.github.io leave baseurl empty.
