@@ -18,7 +18,13 @@
         c.classList.toggle('hide', !ok);
         if (ok) shown++;
       });
-      // hide platform sections that have nothing left to show
+      // hide series folders / standalone grids / platform sections with nothing left to show
+      grid.querySelectorAll('.series, .grid.standalone').forEach(function (box) {
+        var has = !!box.querySelector('.card:not(.hide)');
+        box.classList.toggle('hide', !has);
+        // open folders that contain search matches
+        if (has && state.q && box.tagName === 'DETAILS') box.open = true;
+      });
       sections.forEach(function (s) {
         s.classList.toggle('hide', !s.querySelector('.card:not(.hide)'));
       });
@@ -51,9 +57,17 @@
     });
 
     // open a platform section directly from the URL hash
+    // #tryhackme  -> show that platform
+    // #tryhackme--advent-of-cyber-2025 -> show that platform and jump to the folder
     function fromHash() {
       var h = decodeURIComponent(location.hash.slice(1));
-      if (h && setChip('platform', h)) { apply(); window.scrollTo(0, 0); }
+      if (!h) return;
+      var platform = h.split('--')[0];
+      if (!setChip('platform', platform)) return;
+      apply();
+      var folder = h.indexOf('--') !== -1 ? document.getElementById(h) : null;
+      if (folder) { folder.open = true; folder.scrollIntoView({ block: 'start' }); }
+      else window.scrollTo(0, 0);
     }
     fromHash();
     window.addEventListener('hashchange', fromHash);
