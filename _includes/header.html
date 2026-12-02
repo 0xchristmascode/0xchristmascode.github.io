@@ -1,0 +1,12 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="prompt">{{ site.handle }}@sec</span><span class="dim">:~$</span><span class="cursor">_</span>
+    </a>
+    <nav class="nav">
+      <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="active"{% endif %}>home</a>
+      <a href="{{ '/writeups/' | relative_url }}" {% if page.url contains '/writeups/' %}class="active"{% endif %}>writeups</a>
+      {% if site.social.github != "" %}<a href="https://github.com/{{ site.social.github }}" target="_blank" rel="noopener">github</a>{% endif %}
+    </nav>
+  </div>
+</header>
