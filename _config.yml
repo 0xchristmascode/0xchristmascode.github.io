@@ -1,0 +1,45 @@
+# ============================================================
+#  EDIT THESE — your details
+# ============================================================
+title: "christmascode"                 # shown in the header and browser tab
+handle: "christmascode"               # your hacker handle, shown in the terminal prompt
+tagline: "Pentester · Red Teamer · DFIR"
+description: "Security writeups — CTFs, HTB machines, Sherlocks and DFIR investigations."
+about: >-
+  Security professional focused on offensive security and DFIR, with a
+  networking background. This is where I document how I solve challenges —
+  the dead ends included.
+
+# Leave empty ("") to hide a link
+social:
+  github: "0xchristmascode"
+  linkedin: ""                     # e.g. "in/your-name"
+  x: ""                            # e.g. "yourhandle"
+  htb: ""                          # full profile URL, e.g. "https://app.hackthebox.com/profile/12345"
+  tryhackme: ""                    # full profile URL
+  email: ""
+
+# For https://yourusername.github.io leave baseurl empty.
+# If the repo has another name (e.g. "portfolio"), set baseurl: "/portfolio"
+url: ""
+baseurl: ""
+
+# ============================================================
+#  Site settings — no need to touch these
+# ============================================================
+permalink: /writeups/:title/
+defaults:
+  - scope: { path: "", type: "posts" }
+    values: { layout: "writeup" }
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  auto_ids: true
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - _template.md

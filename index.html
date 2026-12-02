@@ -1,0 +1,53 @@
+---
+layout: default
+---
+<section class="hero">
+  <p class="term-line"><span class="prompt">{{ site.handle }}@sec</span><span class="dim">:~$</span> whoami</p>
+  <h1>{{ site.title }}</h1>
+  <p class="tagline">{{ site.tagline }}</p>
+  <p class="about">{{ site.about }}</p>
+
+  <div class="stats">
+    {% assign platforms = site.posts | map: 'platform' | uniq %}
+    {% assign cats = site.posts | map: 'category' | uniq %}
+    <div><strong>{{ site.posts | size }}</strong><span>writeups</span></div>
+    <div><strong>{{ platforms | size }}</strong><span>platforms</span></div>
+    <div><strong>{{ cats | size }}</strong><span>categories</span></div>
+  </div>
+</section>
+
+{% assign groups = site.posts | group_by: 'platform' | sort: 'name' %}
+{% if groups.size > 0 %}
+<section>
+  <div class="section-head">
+    <h2><span class="dim">#</span> platforms</h2>
+  </div>
+  <div class="platform-grid">
+    {% for g in groups %}
+      {% assign pname = g.name | default: 'Other' %}
+      {% assign pinfo = site.data.platforms[pname] %}
+      <a class="platform-tile" href="{{ '/writeups/' | relative_url }}#{{ pname | slugify }}" style="--pc: {{ pinfo.color | default: '#39d98a' }}">
+        <span class="tile-name"><span class="dot"></span>{{ pname }}</span>
+        <strong>{{ g.items.size }}</strong>
+        <span class="dim">writeup{% if g.items.size != 1 %}s{% endif %} →</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section>
+  <div class="section-head">
+    <h2><span class="dim">#</span> latest writeups</h2>
+    <a href="{{ '/writeups/' | relative_url }}">view all →</a>
+  </div>
+  {% if site.posts.size > 0 %}
+  <div class="grid">
+    {% for post in site.posts limit:6 %}
+      {% include card.html post=post %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">No writeups yet — add a Markdown file to <code>_posts/</code>.</p>
+  {% endif %}
+</section>
