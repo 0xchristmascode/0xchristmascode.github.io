@@ -1,8 +1,9 @@
 ---
-title: "Advent of Cyber 2025: Day 1 — Who's Home"
-date: 2025-12-01
+title: "Advent of Cyber 2026: Day 1 — Who's Home"
+date: 2026-12-01
 platform: TryHackMe
-series: Advent of Cyber 2025
+series: Advent of Cyber 2026
+icon: /assets/img/aoc-2026/day-1-icon.png
 order: 1
 category: Forensics
 difficulty: Easy

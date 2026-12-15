@@ -6,3 +6,7 @@
 #
 # 237HackFest 2.0:
 #   description: "Red team CTF organised by KAMLEWA Technologies."
+
+"Advent of Cyber 2026":
+  banner: "/assets/img/aoc-2026/banner.png"
+  description: "TryHackMe's 24-day Christmas security event."

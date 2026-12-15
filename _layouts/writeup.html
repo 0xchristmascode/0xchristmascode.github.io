@@ -14,13 +14,19 @@ layout: default
   <a class="back" href="{{ '/writeups/' | relative_url }}#{{ wp | slugify }}">← {{ wp }} writeups</a>
   {% endif %}
 
+  {% assign sbanner = site.data.series[page.series].banner %}
+  {% if sbanner %}<img class="series-banner" src="{{ sbanner | relative_url }}" alt="{{ page.series }} banner" loading="lazy">{% endif %}
+
   <header class="writeup-head">
     <div class="card-top">
       <span class="badge platform">{{ page.platform | default: 'Other' }}</span>
       {% if page.category %}<span class="badge">{{ page.category }}</span>{% endif %}
       {% if page.difficulty %}<span class="badge diff diff-{{ page.difficulty | slugify }}">{{ page.difficulty }}</span>{% endif %}
     </div>
-    <h1>{{ page.title }}</h1>
+    <div class="title-row">
+      {% if page.icon %}<img class="post-icon" src="{{ page.icon | relative_url }}" alt="" width="64" height="64">{% endif %}
+      <h1>{{ page.title }}</h1>
+    </div>
     {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
     <dl class="meta">
       <div><dt>date</dt><dd>{{ page.date | date: '%d %b %Y' }}</dd></div>

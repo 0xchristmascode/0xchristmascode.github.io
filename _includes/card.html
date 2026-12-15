@@ -11,6 +11,7 @@
     {% if w.difficulty %}<span class="badge diff diff-{{ w.difficulty | slugify }}">{{ w.difficulty }}</span>{% endif %}
   </div>
   {% if w.series and w.series != "" and include.show_series %}<span class="card-series">📁 {{ w.series }}</span>{% endif %}
+  {% if w.icon %}<img class="card-icon" src="{{ w.icon | relative_url }}" alt="" loading="lazy">{% endif %}
   <h3>{{ w.title }}</h3>
   {% if w.summary %}<p>{{ w.summary }}</p>{% endif %}
   <div class="card-foot">

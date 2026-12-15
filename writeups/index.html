@@ -56,6 +56,7 @@ permalink: /writeups/
           <span class="series-count">{{ sitems.size }} writeup{% if sitems.size != 1 %}s{% endif %}</span>
           {% if sinfo.description %}<span class="series-desc dim">{{ sinfo.description }}</span>{% endif %}
         </summary>
+        {% if sinfo.banner %}<img class="series-banner" src="{{ sinfo.banner | relative_url }}" alt="{{ sname }} banner" loading="lazy">{% endif %}
         <div class="grid">
           {% for post in sitems %}
             {% include card.html post=post %}
