@@ -4,6 +4,7 @@ date: 2026-12-03
 platform: TryHackMe
 series: Advent of Cyber 2026
 order: 3
+icon: /assets/img/aoc-2026/day-3-icon.png
 category: Misc
 summary: "Day 3 of AoC: why phishing works, how to read the red flags, and sorting real emails from phishing in the inbox challenge."
 tags: [phishing, social-engineering, email]
