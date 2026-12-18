@@ -10,7 +10,7 @@ summary: "Day 2 of AoC: why the elves' passwords failed, what makes a password s
 tags: [passwords, authentication, mfa]
 ---
 
-# Advent of Cyber TryHackme (Day 2) - Key Under the Mat Writeup by christmascode
+# Advent of Cyber TryHackMe (Day 2) - Key Under the Mat Writeup by christmascode
 
 ## Task 1 : The Story
 
