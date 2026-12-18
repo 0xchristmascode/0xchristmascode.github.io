@@ -4,6 +4,7 @@ date: 2026-12-02
 platform: TryHackMe
 series: Advent of Cyber 2026
 order: 2
+icon: /assets/img/aoc-2026/day-2-icon.png
 category: Misc
 summary: "Day 2 of AoC: why the elves' passwords failed, what makes a password strong, and the PassSec mini challenges."
 tags: [passwords, authentication, mfa]
