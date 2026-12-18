@@ -12,7 +12,7 @@ tags: [passwords, authentication, mfa]
 
 # Advent of Cyber TryHackme (Day 2) - Key Under the Mat
 
-# Story
+## Task 1 : The Story
 
 McSkidy's SOC dashboard had been blinking non-stop since dawn. Dozens of alerts poured in overnight, but one alert made her stomach drop: **unauthorised access confirmed** on **SleighTrack**, the town's mission-critical gift-tracking system. Someone had walked straight into multiple elf accounts and tampered with shipment routes for three entire regions. If this was not contained fast, Christmas deliveries would be thrown into chaos.
 
@@ -22,7 +22,7 @@ McSkidy started investigating and the picture became painfully clear. The compro
 
 With the immediate incident contained, McSkidy turns to you. Before the team can draft training materials to teach stronger password policies for every elf in Wareville, you need to understand exactly why those passwords failed and what makes a password truly strong.
 
-# Task 2 : What Makes a Password Weak
+## Task 2 : What Makes a Password Weak
 
 In these there is some study material given which we can read and answer the question 
 
@@ -44,7 +44,7 @@ Keyboard walk pattern
 
 </details>
 
-# Task 3: A password Nobody Can Guess
+## Task 3: A password Nobody Can Guess
 
 In this task, same as the last one we going to be given some study material on how to make your password complicated and strong
 
@@ -57,7 +57,7 @@ Length
 
 </details>
 
-# Task 4: Managing and Protecting Passwords
+## Task 4: Managing and Protecting Passwords
 
 In this task we will be given study material on password managers and the reuse problem.
 
@@ -70,7 +70,7 @@ Master password
 
 </details>
 
-# Task 5: Save Wareville Password
+## Task 5: Save Wareville Password
 
 Now that you know what password security is, McSkidy asked Elf Robin, a friendly hacker from Wareville, to help you spot the problems in the elves' passwords.
 
@@ -80,19 +80,19 @@ Elf Robin created PassSec, a game that walks you through how attackers exploit w
 
 So now we have to solve this mini challenges to get our flag, lets begin!!
 
-## The Break In
+### The Break In
 
 After solving the mini challenge we get the flag 
 
 ![image.png]({{ '/assets/img/aoc-2026/day-2/break-in.png' | relative_url }})
 
-## The Stalker’s Notebook
+### The Stalker’s Notebook
 
 After solving this challenge we get a flag
 
 ![image.png]({{ '/assets/img/aoc-2026/day-2/stalkers-notebook.png' | relative_url }})
 
-## The Spare Key
+### The Spare Key
 
 After finishing the challenge we get a flag
 
