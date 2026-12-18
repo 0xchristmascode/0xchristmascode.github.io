@@ -10,7 +10,7 @@ summary: "Day 3 of AoC: why phishing works, how to read the red flags, and sorti
 tags: [phishing, social-engineering, email]
 ---
 
-# Advent of Cyber TryHackMe (Day 3) - Gone Phishing
+# Advent of Cyber TryHackMe (Day 3) - Gone Phishing Writeup by christmascode
 
 ***Link to room**: [https://tryhackme.com/room/phishing-aoc2026-o2380uhfet?vccr=1](https://tryhackme.com/room/phishing-aoc2026-o2380uhfet?vccr=1)*
 
