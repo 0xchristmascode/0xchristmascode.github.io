@@ -22,26 +22,26 @@ tags: [linux, terminal, grep]
 
 ### Learning Objectives
 
-- Move around a Linuxfile system
+- Move around a Linux file system
 - Read the contents of a file from the terminal
 - Check basic system information
 - Investigate a running service
 
 ## Task 2 : Old Ghosts
 
-Here, We are given some some course content to follow. Clicking on the start machine button pops up a terminal. 
+Here, we are given some course content to follow. Clicking on the start machine button pops up a terminal. 
 
 We have a question we have to answer.
 
 **Question:** *What is the secret revealed in the script file?*
 
- If we are following the course content to do this task, we know the script is found in `/var/www/ecto1/` and the name of the script is `[call-ecto1.sh](http://call-ecto1.sh).` Now we could either do `cat call-ecto1.sh` command and read through the ouput or we could just simply look for the line which contains the flag since we know the flag format which is`THM{……}.`
+ If we are following the course content to do this task, we know the script is found in `/var/www/ecto1/` and the name of the script is `call-ecto1.sh`. Now we could either do `cat call-ecto1.sh` command and read through the output or we could just simply look for the line which contains the flag since we know the flag format which is `THM{……}.`
 
-Now using the command `cat [call-ecto1.sh](http://call-ecto1.sh) | grep -i thm` command we get the flag;
+Now using the command `cat call-ecto1.sh | grep -i thm` command we get the flag;
 
 ![image.png]({{ '/assets/img/aoc-2026/day-4/terminal-flag.png' | relative_url }})
 
-where `cat [call-ecto1.sh](http://call-ecto1.sh)` commands will output all of the contents in the script, the `pipe (|)` which makes the output of the previous command as input to the next command, and lastly `grep -i thm` command looks through all the output from the first command for `thm` in both uppercase or lowercase that what the `-i` option is for.
+where `cat call-ecto1.sh` commands will output all of the contents in the script, the `pipe (|)` which makes the output of the previous command as input to the next command, and lastly `grep -i thm` command looks through all the output from the first command for `thm` in both uppercase or lowercase that what the `-i` option is for.
 
 ## Task 3 : Epilogue
 
